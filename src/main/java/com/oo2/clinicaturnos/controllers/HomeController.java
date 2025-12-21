@@ -2,6 +2,7 @@ package com.oo2.clinicaturnos.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,6 +14,8 @@ import org.springframework.web.servlet.view.RedirectView;
 
 import com.oo2.clinicaturnos.helpers.ViewRouteHelper;
 import com.oo2.clinicaturnos.models.DegreeDTO;
+
+import jakarta.validation.Valid;
 
 @Controller
 //ruta http://localhost:8080/
@@ -54,10 +57,14 @@ public class HomeController {
 	}
 	
 	@PostMapping("/newdegree")
-	public ModelAndView newdegree(@ModelAttribute("degree") DegreeDTO degree) {
+	public ModelAndView newdegree(@Valid @ModelAttribute("degree") DegreeDTO degree, BindingResult bindingResult) {
 		ModelAndView mV = new ModelAndView();
-		mV.setViewName(ViewRouteHelper.NEW_DEGREE);
-		mV.addObject("degree", degree);
+		if(bindingResult.hasErrors()) {
+			mV.setViewName(ViewRouteHelper.DEGREE);
+		}else {
+			mV.setViewName(ViewRouteHelper.NEW_DEGREE);
+			mV.addObject("degree", degree);
+		}
 		return mV;
 	}
 	
