@@ -2,4 +2,16 @@ spring:
   application:
    name:
      clinicaturnos
+  datasource:
+    url: ${DB_URL}
+    username: ${USERNAME}
+    password: ${PASSWORD}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      dialect: org.hibernat
+  thymeleaf:
+    cache: false
 

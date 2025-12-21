@@ -9,7 +9,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @Setter
-public class Degree {
+public class DegreeDTO {
     private int id;
     
     private String name;

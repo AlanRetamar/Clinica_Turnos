@@ -12,7 +12,7 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
 import com.oo2.clinicaturnos.helpers.ViewRouteHelper;
-import com.oo2.clinicaturnos.models.Degree;
+import com.oo2.clinicaturnos.models.DegreeDTO;
 
 @Controller
 //ruta http://localhost:8080/
@@ -49,12 +49,12 @@ public class HomeController {
 	
 	@GetMapping("/degree")
 	public String degree(Model model) {
-		model.addAttribute("degree", new Degree());
+		model.addAttribute("degree", new DegreeDTO());
 		return ViewRouteHelper.DEGREE;
 	}
 	
 	@PostMapping("/newdegree")
-	public ModelAndView newdegree(@ModelAttribute("degree") Degree degree) {
+	public ModelAndView newdegree(@ModelAttribute("degree") DegreeDTO degree) {
 		ModelAndView mV = new ModelAndView();
 		mV.setViewName(ViewRouteHelper.NEW_DEGREE);
 		mV.addObject("degree", degree);
